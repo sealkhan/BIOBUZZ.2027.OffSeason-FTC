@@ -30,7 +30,7 @@ public class FourBallAuto extends Hardware {
         sleep(3000); // ESTIMATE - needs testing // TODO FIX
 
         // STEP 2: Start mid spinner
-        midSpin.setPower(0.3); // ESTIMATE - needs testing // TODO FIX
+        midSpin.setPower(0.5); // ESTIMATE - needs testing // TODO FIX
 
 
         // Keep both running for 6 seconds
