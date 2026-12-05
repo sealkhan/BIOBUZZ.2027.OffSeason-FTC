@@ -138,7 +138,7 @@ public class FieldOrientedDriving extends Hardware {
             }
             previousB = gamepad2.b;
 
-            midSpin.setPower(midSpinOn ? 0.7 : 0.0);
+            midSpin.setPower(midSpinOn ? 0.5 : 0.0);
 
 
             // X - Right flower CRServo
@@ -165,7 +165,7 @@ public class FieldOrientedDriving extends Hardware {
             }
             previousRB = gamepad2.right_bumper;
 
-            shooter.setPower(shooterOn ? 0.55 : 0.0);
+            shooter.setPower(shooterOn ? 0.73 : 0.0);
 
 
             // =================================
