@@ -22,14 +22,14 @@ public class ShootAuto extends Hardware {
         }
 
         // STEP 1: Start flywheel
-        shooter.setPower(0.55);
+        shooter.setPower(0.68);
         sleep(3000);
 
         // STEP 2: Start mid spinner
-        midSpin.setPower(0.5);
+        midSpin.setPower(0.4);
 
         // Keep both running for 15 seconds
-        sleep(15000);
+        sleep(13000);
 
         // STEP 3: Turn off shooting mechanisms
         shooter.setPower(0);
@@ -76,7 +76,7 @@ public class ShootAuto extends Hardware {
         sleep(1700); // ESTIMATE TODO MAKE IT GO MORE STRAIGHT
         stopMoving();
 
-        moveY(0.25);
+        moveY(0.18);
         sleep(1000); // ESTIMATE
         stopMoving();
 

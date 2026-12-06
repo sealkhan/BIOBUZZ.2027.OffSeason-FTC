@@ -20,20 +20,18 @@ public class EightBallAuto extends Hardware {
         if (isStopRequested()) {
             return;
         }
-        rotateBot(-0.15);
-        sleep(1000); // ESTIMATE - needs testing // TODO FIX
-        stopMoving();
+
 
         // STEP 1: Start flywheel
-        shooter.setPower(0.7); // ESTIMATE - needs testing // TODO FIX
+        shooter.setPower(0.65); // ESTIMATE - needs testing // TODO FIX
         sleep(3000); // ESTIMATE - needs testing // TODO FIX
 
         // STEP 2: Start mid spinner
-        midSpin.setPower(0.5); // ESTIMATE - needs testing // TODO FIX
+        midSpin.setPower(0.4); // ESTIMATE - needs testing // TODO FIX
 
 
         // Keep both running for 6 seconds
-        sleep(7000); // ESTIMATE - needs testing // TODO FIX
+        sleep(8000); // ESTIMATE - needs testing // TODO FIX
 
         // STEP 3: Turn off shooting mechanisms
         shooter.setPower(0);
@@ -46,11 +44,9 @@ public class EightBallAuto extends Hardware {
 
 
         //change this code for angle
-        rotateBot(0.15);
-        sleep(1000); // ESTIMATE - needs testing // TODO FIX
-        stopMoving();
 
-        rotateBot(0.5);
+
+        rotateBot(0.7);
         sleep(1000); // ESTIMATE - needs testing // TODO FIX
         stopMoving();
 
@@ -64,7 +60,7 @@ public class EightBallAuto extends Hardware {
 
 
         intake.setPower(0);
-        shooter.setPower(0.7); // ESTIMATE - needs testing // TODO FIX
+        shooter.setPower(0.65); // ESTIMATE - needs testing // TODO FIX
         moveY(0.7);
         sleep(1200); // ESTIMATE - needs testing // TODO FIX
         stopMoving();
@@ -75,13 +71,11 @@ public class EightBallAuto extends Hardware {
 
         sleep(300);
 
-        rotateBot(-0.15);
-        sleep(1000); // ESTIMATE - needs testing // TODO FIX
-        stopMoving();
+
 
 
         // STEP 2: Start mid spinner
-        midSpin.setPower(0.5); // ESTIMATE - needs testing // TODO FIX
+        midSpin.setPower(0.4); // ESTIMATE - needs testing // TODO FIX
 
 
         // Keep both running for 7 seconds
@@ -93,9 +87,7 @@ public class EightBallAuto extends Hardware {
 
         sleep(500);
 
-        rotateBot(0.15);
-        sleep(1000); // ESTIMATE - needs testing // TODO FIX
-        stopMoving();
+
 
         // STEP 5: Move forward toward hive
         moveY(0.8);

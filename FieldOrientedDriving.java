@@ -19,17 +19,21 @@ public class FieldOrientedDriving extends Hardware {
 
         // Mechanism toggle states
         boolean intakeOn = false;
+        boolean intakeOnBack = false;
         boolean midSpinOn = false;
         boolean rightFlowerOn = false;
         boolean leftFlowerOn = false;
         boolean shooterOn = false;
+        boolean shooterOnBack = false;
 
         // Previous button states
         boolean previousA = false;
+        boolean previousXIntake = false;
         boolean previousB = false;
         boolean previousX = false;
         boolean previousY = false;
         boolean previousRB = false;
+        boolean previousLB = false;
 
         telemetry.addLine("Hardware initialized");
         telemetry.addLine("Waiting for start");
@@ -129,43 +133,86 @@ public class FieldOrientedDriving extends Hardware {
             }
             previousA = gamepad2.a;
 
-            intake.setPower(intakeOn ? 1.0 : 0.0);
+            // X - Backwards intake motor
+            if (gamepad2.x && !previousXIntake) {
+                intakeOnBack = !intakeOnBack;
+            }
+            previousXIntake = gamepad2.x;
 
+            if (intakeOn){
+                intake.setPower(1.0);
+            } else if (intakeOnBack) {
+                intake.setPower(-0.4);
+            } else {
+                intake.setPower(0.0);
+            }
+
+            //intake.setPower(intakeOn ? 1.0 : 0.0);
 
             // B - Mid spinner CRServo
-            if (gamepad2.b && !previousB) {
+            if (gamepad2.b && !previousLB) {
                 midSpinOn = !midSpinOn;
             }
-            previousB = gamepad2.b;
+            previousLB = gamepad2.b;
 
-            midSpin.setPower(midSpinOn ? 0.5 : 0.0);
+            midSpin.setPower(midSpinOn ? 0.3 : 0.0);
 
 
             // X - Right flower CRServo
-            if (gamepad2.x && !previousX) {
-                rightFlowerOn = !rightFlowerOn;
-            }
-            previousX = gamepad2.x;
-
-            rightFlower.setPower(rightFlowerOn ? 1.0 : 0.0);
-
+//            if (gamepad2.x && !previousX) {
+//                rightFlowerOn = !rightFlowerOn;
+//            }
+//            previousX = gamepad2.x;
+//
+//            rightFlower.setPower(rightFlowerOn ? 1.0 : 0.0); // TODO no flower - NISHKA
 
             // Y - Left flower CRServo
-            if (gamepad2.y && !previousY) {
-                leftFlowerOn = !leftFlowerOn;
-            }
-            previousY = gamepad2.y;
-
-            leftFlower.setPower(leftFlowerOn ? 1.0 : 0.0);
+//            if (gamepad2.y && !previousY) {
+//                leftFlowerOn = !leftFlowerOn;
+//            }
+//            previousY = gamepad2.y;
+//
+//            leftFlower.setPower(leftFlowerOn ? 1.0 : 0.0);
 
 
             // Right bumper - Shooter motor
             if (gamepad2.right_bumper && !previousRB) {
                 shooterOn = !shooterOn;
+               // midSpinOn = !shooterOn;
+
             }
             previousRB = gamepad2.right_bumper;
 
-            shooter.setPower(shooterOn ? 0.73 : 0.0);
+            //shooter.setPower(shooterOn ? 0.73 : 0.0);
+
+            // Left bumper - Shooter motor
+            if (gamepad2.left_bumper && !previousLB) {
+//                if (!midSpinOn && gamepad2.left_bumper){
+//                    midSpin.setPower(-0.2)}
+                shooterOnBack = !shooterOnBack;
+//
+            }
+//            previousLB = gamepad2.left_bumper;
+
+            if (shooterOn){
+                shooter.setPower(0.68);
+
+            } else if (shooterOnBack) {
+                shooter.setPower(-0.2);
+
+            } else {
+                shooter.setPower(0.0);
+
+            }
+
+
+            //shooter.setPower(shooterOnBack ? -0.2 : 0.0);
+
+
+
+
+
+
 
 
             // =================================
@@ -179,8 +226,8 @@ public class FieldOrientedDriving extends Hardware {
 
             telemetry.addData("Intake", intakeOn ? "ON" : "OFF");
             telemetry.addData("Mid Spinner", midSpinOn ? "ON" : "OFF");
-            telemetry.addData("Right Flower", rightFlowerOn ? "ON" : "OFF");
-            telemetry.addData("Left Flower", leftFlowerOn ? "ON" : "OFF");
+//            telemetry.addData("Right Flower", rightFlowerOn ? "ON" : "OFF");
+//            telemetry.addData("Left Flower", leftFlowerOn ? "ON" : "OFF");
             telemetry.addData("Shooter", shooterOn ? "ON" : "OFF");
 
             telemetry.update();
